@@ -13,5 +13,10 @@
     "name": "Lab report",
     "course": "BS192",
     "due": "2027-01-08"
+  },
+  {
+    "name": "Project",
+    "course": "ES115",
+    "due": "2027-02-27"
   }
 ]

@@ -23,6 +23,7 @@ print(f"{deadline1["name"]} for {deadline1["course"]} is due on {deadline1["due"
 #4
 def get_due(d):
     return d["due"]
+
     
 deadlines = [{
     "name": "Assignment", 
