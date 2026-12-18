@@ -55,10 +55,22 @@ def delete_deadline(deadlines):
     except ValueError:
         print("Invalid choice.")
 
+def is_valid_date(text):
+    if len(text) != 10 or text[4] != "-" or text[7] != "-":
+        return False
+    try:
+        date.fromisoformat(text)
+        return True
+    except ValueError:
+        return False
+
 def add_deadline(deadlines):
     name = input("Name: ")
     course = input("Course: ")
     due = input("Due(YYYY-MM-DD): ")
+    if not is_valid_date(due):
+        print("Invalid date. Use YYYY-MM-DD.")
+        return
 
     deadline = {"name" : name, "course" : course, "due" : due}
     deadlines.append(deadline)
