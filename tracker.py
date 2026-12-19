@@ -6,8 +6,24 @@ def days_left(deadline):
     return (due - date.today()).days
 
 def show_deadline(d):
-    return f"{d["name"]} for {d["course"]} is due on {d["due"]} ({days_left(d)} days left)"
-
+    left = days_left(d)
+    base = f"{d["name"]} for {d["course"]} is due on {d["due"]}"
+    if left < 0:
+        new_left = abs(left)
+        if new_left == 1:
+            unit = "day"
+        else:
+            unit = "days"
+        return f"{base} (OVERDUE by {new_left} {unit})"
+    elif left == 0:
+        return f"{base} (Due Today)"
+    elif left == 1:
+        return f"{base} (URGENT: {left} day left)"
+    elif left <= 3:
+        return f"{base} (URGENT: {left} days left)"
+    else:
+        return f"{base} ({left} days left)"
+    
 def get_due(d):
     return d["due"]
 
